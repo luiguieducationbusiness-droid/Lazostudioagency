@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LAZO – Portafolio Profesional</title>
+  <meta name="description" content="Portafolio profesional de LAZO: administración y marketing, branding, UX/UI, diseño gráfico y asesorías. Incluye tienda de productos digitales." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.18.0/tabler-icons.min.css">
+  <style>
+    :root{
+      --bg:#0f1115;          /* dark base */
+      --panel:#151823;       /* dark panel */
+      --text:#e7e9ee;        /* light text */
+      --muted:#a7adbb;       /* muted text */
+      --brand:#f6c453;       /* gold */
+      --brand-2:#1f2937;     /* slate */
+      --accent:#2563eb;      /* blue accent for links */
+      --success:#10b981;
+      --danger:#ef4444;
+      --radius:16px;
+      --shadow:0 8px 24px rgba(0,0,0,.25);
+      --maxw:1180px;
+    }
+    [data-theme="light"]{
+      --bg:#f6f7fb;
+      --panel:#ffffff;
+      --text:#1b1f2a;
+      --muted:#5b6270;
+      --brand:#cda434; /* slightly darker gold in light */
+      --brand-2:#e5e7eb;
+      --accent:#1d4ed8;
+      --shadow:0 10px 24px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;background:var(--bg);color:var(--text);}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* Header / Nav */
+    header{position:sticky;top:0;z-index:40;background:rgba(15,17,21,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    [data-theme="light"] header{background:rgba(255,255,255,.7);border-bottom:1px solid #eef0f4}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+    .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand) 0%, #ffebb4 60%, var(--brand) 100%);color:#111;font-weight:900;box-shadow:var(--shadow)}
+    .nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+    .nav a{color:var(--text);opacity:.9;font-weight:600;padding:8px 12px;border-radius:12px}
+    .nav a:hover{background:rgba(255,255,255,.08)}
+    .actions{display:flex;align-items:center;gap:8px}
+    .btn, button.btn{background:var(--brand);color:#111;padding:10px 14px;border:none;border-radius:14px;font-weight:800;cursor:pointer;transition:transform .15s ease, box-shadow .2s ease;box-shadow:var(--shadow)}
+    .btn:hover{transform:translateY(-2px)}
+    .ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.15)}
+    [data-theme="light"] .ghost{border:1px solid #e5e7eb}
+    .icon-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--text);cursor:pointer}
+    [data-theme="light"] .icon-btn{border:1px solid #e5e7eb}
+
+    /* Hero */
+    .hero{padding:92px 0 72px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+    @media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+    .kicker{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.06);padding:6px 10px;border-radius:999px;font-weight:700;font-size:.85rem}
+    [data-theme="light"] .kicker{background:#f4f6fb}
+    .title{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:14px 0 10px}
+    .subtitle{color:var(--muted);font-size:1.05rem}
+    .cta-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .hero-card{background:var(--panel);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .quicklinks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+    .q-item{display:flex;align-items:center;gap:10px;background:var(--brand-2);color:#fff;padding:12px;border-radius:12px}
+    [data-theme="light"] .q-item{background:#111;color:#fff}
+
+    /* Sections */
+    section{padding:72px 0;border-top:1px solid rgba(255,255,255,.06)}
+    [data-theme="light"] section{border-top:1px solid #eef0f4}
+    h2.section-title{font-size:clamp(22px,3vw,32px);margin:0 0 10px}
+    p.section-lead{color:var(--muted);margin:0 0 24px}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+    .card{background:var(--panel);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .timeline{position:relative;padding-left:18px}
+    .timeline:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:linear-gradient(#9990, #9997)}
+    .t-item{margin:14px 0}
+    .pill{display:inline-block;background:rgba(255,255,255,.06);padding:8px 12px;border-radius:999px;margin:6px 6px 0 0;font-weight:600}
+    [data-theme="light"] .pill{background:#f4f6fb}
+
+    /* Portfolio */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .filter{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--text);cursor:pointer}
+    [data-theme="light"] .filter{border-color:#e5e7eb}
+    .filter.active{background:var(--brand);color:#111;border-color:transparent}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.grid{grid-template-columns:1fr}}
+    .work{background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .work img{width:100%;aspect-ratio:16/10;object-fit:cover}
+    .work .w-body{padding:16px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+    .meta .tag{font-size:.78rem;opacity:.85;background:rgba(255,255,255,.06);padding:6px 10px;border-radius:999px}
+    [data-theme="light"] .meta .tag{background:#f4f6fb}
+
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:1000px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.services-grid{grid-template-columns:1fr}}
+    .service{background:var(--panel);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+    .service h3{margin:4px 0 8px}
+    .service ul{margin:0;padding-left:18px}
+
+    /* Store */
+    .store{position:relative}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:1000px){.products{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.products{grid-template-columns:1fr}}
+    .product{background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .product img{width:100%;aspect-ratio:16/10;object-fit:cover}
+    .p-body{padding:16px;display:flex;flex-direction:column;gap:8px}
+    .price{font-weight:800;color:var(--brand);font-size:1.05rem}
+    .p-cta{display:flex;gap:10px;margin-top:auto}
+    .pill.small{font-size:.8rem;padding:6px 10px}
+
+    /* Cart Drawer */
+    .cart-btn{position:fixed;right:18px;bottom:18px;z-index:50}
+    .drawer{position:fixed;right:-380px;top:0;width:360px;height:100%;background:var(--panel);box-shadow:var(--shadow);transition:right .25s ease;z-index:60;border-left:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column}
+    [data-theme="light"] .drawer{border-left:1px solid #e5e7eb}
+    .drawer.open{right:0}
+    .drawer header{position:relative;background:transparent;border:none}
+    .drawer .head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 6px}
+    .cart-list{padding:8px 16px 16px;overflow:auto;flex:1}
+    .cart-item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.04);padding:10px;border-radius:12px;margin:10px 0}
+    [data-theme="light"] .cart-item{background:#f7f8fb}
+    .cart-item img{width:56px;height:40px;object-fit:cover;border-radius:8px}
+    .cart-foot{padding:16px;border-top:1px solid rgba(255,255,255,.08)}
+    [data-theme="light"] .cart-foot{border-top:1px solid #eef0f4}
+    .total{display:flex;align-items:center;justify-content:space-between;font-weight:800}
+    .checkout{margin-top:10px;display:grid;gap:8px}
+
+    /* Blog */
+    .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    @media(max-width:920px){.posts{grid-template-columns:1fr}}
+    .post{background:var(--panel);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+
+    /* CV */
+    .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:900px){.cv-grid{grid-template-columns:1fr}}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border-radius:999px;padding:8px 12px;margin:6px 8px 0 0}
+    [data-theme="light"] .badge{background:#f4f6fb}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:1000px){.testimonials{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.testimonials{grid-template-columns:1fr}}
+    .t-card{background:var(--panel);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    input,textarea,select{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--text)}
+    [data-theme="light"] input,[data-theme="light"] textarea,[data-theme="light"] select{border:1px solid #e5e7eb}
+    textarea{min-height:120px}
+    .socials{display:flex;gap:10px;flex-wrap:wrap}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);color:var(--text)}
+    [data-theme="light"] .socials a{border:1px solid #e5e7eb}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;color:var(--muted)}
+
+    /* Utilities */
+    .sr{opacity:0;transform:translateY(16px);transition:all .6s ease}
+    .sr.on{opacity:1;transform:none}
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo">LZ</div><span>LAZO · Administración & Marketing</span></div>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Cambiar tema"><i class="ti ti-moon"></i></button>
+        <button id="openCart" class="icon-btn" aria-label="Abrir carrito"><i class="ti ti-shopping-cart"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker sr">Portafolio Profesional</span>
+        <h1 class="title sr">Hola soy Luigui, estudiante de <span style="color:var(--brand)">Administración y Marketing</span> que convierte ideas en experiencias memorables.</h1>
+        <p class="subtitle sr">Combino estrategia, diseño y datos para impulsar marcas: branding, UX/UI, contenido y asesorías de marketing.</p>
+        <div class="cta-row sr">
+          <a href="#portafolio" class="btn">Ver Portafolio</a>
+          <a href="#contacto" class="btn ghost">Agendar reunión</a>
+        </div>
+      </div>
+      <div class="hero-card sr">
+        <h3 style="margin:0">Accesos rápidos</h3>
+        <div class="quicklinks">
+          <a class="q-item" href="#servicios"><i class="ti ti-briefcase"></i> Servicios</a>
+          <a class="q-item" href="#tienda"><i class="ti ti-shopping-bag"></i> Tienda</a>
+          <a class="q-item" href="#blog"><i class="ti ti-notes"></i> Blog</a>
+          <a class="q-item" href="#cv"><i class="ti ti-id"></i> CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="container">
+      <h2 class="section-title sr">Sobre mí</h2>
+      <p class="section-lead sr">Perfil personal y académico con enfoque en marketing estratégico, branding y diseño digital aplicado.</p>
+      <div class="about-grid">
+        <div class="card sr">
+          <h3>Formación y logros</h3>
+          <div class="timeline">
+            <div class="t-item"><strong>2023:</strong> Inicio de estudios en Administración y Marketing.</div>
+            <div class="t-item"><strong>2024:</strong> Proyectos universitarios en investigación de mercados y campañas CIM.</div>
+            <div class="t-item"><strong>2025:</strong> Asesorías de marketing para emprendimientos locales y prototipos UX/UI.</div>
+          </div>
+        </div>
+        <div class="card sr">
+          <h3>Habilidades</h3>
+          <div class="row">
+            <span class="pill">Marketing Estratégico</span>
+            <span class="pill">Branding</span>
+            <span class="pill">Diseño Gráfico</span>
+            <span class="pill">UX/UI · Figma</span>
+            <span class="pill">Analítica Digital</span>
+            <span class="pill">Comunicación</span>
+          </div>
+          <p class="muted" style="margin-top:10px">Herramientas: Photoshop, Illustrator, Figma, Notion, Google Analytics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAFOLIO -->
+  <section id="portafolio">
+    <div class="container">
+      <h2 class="section-title sr">Portafolio</h2>
+      <p class="section-lead sr">Explora proyectos agrupados por tipo. Usa los filtros para navegar.</p>
+      <div class="filters sr" id="filters">
+        <button class="filter active" data-filter="all">Todo</button>
+        <button class="filter" data-filter="universitarios">Proyectos Universitarios</button>
+        <button class="filter" data-filter="asesorias">Asesorías de Marketing</button>
+        <button class="filter" data-filter="productos">Desarrollo de Productos</button>
+        <button class="filter" data-filter="uxui">Diseño UX / UI</button>
+        <button class="filter" data-filter="grafico">Diseño Gráfico</button>
+      </div>
+      <div class="grid" id="portfolioGrid">
+        <!-- Ejemplos (reemplazar por tus proyectos reales) -->
+        <article class="work sr" data-cat="universitarios">
+          <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop" alt="Proyecto Universitario" />
+          <div class="w-body">
+            <h3>Estudio de mercado – Café Andino</h3>
+            <p>Objetivo: analizar preferencias y disposición de pago. Proceso: encuesta y focus group. Resultado: propuesta de posicionamiento.</p>
+            <div class="meta"><span class="tag">Investigación</span><span class="tag">Análisis</span></div>
+          </div>
+        </article>
+        <article class="work sr" data-cat="asesorias">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1200&auto=format&fit=crop" alt="Asesoría de Marketing" />
+          <div class="w-body">
+            <h3>Asesoría – Emprendimiento local</h3>
+            <p>Objetivo: aumentar captación digital. Proceso: plan de contenidos y pauta. Resultado: +35% leads en 6 semanas.</p>
+            <div class="meta"><span class="tag">Estrategia</span><span class="tag">Content</span></div>
+          </div>
+        </article>
+        <article class="work sr" data-cat="uxui">
+          <img src="https://dazzet.co/wp-content/uploads/2023/10/b675ef224ec888e144b2ea4029b4af1acada3838-1024x683-1.jpg" alt="UX UI" />
+          <div class="w-body">
+            <h3>UX/UI – App educativa</h3>
+            <p>Objetivo: mejorar onboarding. Proceso: wireframes y tests. Resultado: +22% tasa de registro en prototipo.</p>
+            <div class="meta"><span class="tag">Figma</span><span class="tag">Prototipo</span></div>
+          </div>
+        </article>
+        <article class="work sr" data-cat="productos">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="Desarrollo de Producto" />
+          <div class="w-body">
+            <h3>Producto – TERRABOX</h3>
+            <p>Objetivo: MVP de terrarios. Proceso: iteraciones de diseño. Resultado: validación con 50 usuarios.</p>
+            <div class="meta"><span class="tag">Producto</span><span class="tag">MVP</span></div>
+          </div>
+        </article>
+        <article class="work sr" data-cat="grafico">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Diseño Gráfico" />
+          <div class="w-body">
+            <h3>Branding – Spectáculos LEOMAR</h3>
+            <p>Objetivo: identidad sólida. Proceso: isologo LM con león. Resultado: mayor recordación visual.</p>
+            <div class="meta"><span class="tag">Branding</span><span class="tag">Logo</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <h2 class="section-title sr">Servicios</h2>
+      <p class="section-lead sr">Freelancer en formación con foco en impacto práctico y ROI.</p>
+      <div class="services-grid">
+        <div class="service sr">
+          <h3><i class="ti ti-bulb"></i> Asesorías de marketing</h3>
+          <ul>
+            <li>Diagnóstico express y plan de acción</li>
+            <li>Embudo y propuesta de valor</li>
+            <li>Auditoría de redes y contenidos</li>
+          </ul>
+        </div>
+        <div class="service sr">
+          <h3><i class="ti ti-target"></i> Diseño de estrategias</h3>
+          <ul>
+            <li>Segmentación y posicionamiento</li>
+            <li>Calendario editorial y pauta</li>
+            <li>KPI y cuadro de mando</li>
+          </ul>
+        </div>
+        <div class="service sr">
+          <h3><i class="ti ti-palette"></i> Diseño gráfico y branding</h3>
+          <ul>
+            <li>Identidad visual y manual</li>
+            <li>Presentaciones y piezas digitales</li>
+            <li>Packaging básico</li>
+          </ul>
+        </div>
+        <div class="service sr">
+          <h3><i class="ti ti-device-mobile"></i> UX/UI y prototipos</h3>
+          <ul>
+            <li>Wireframes y design system</li>
+            <li>Prototipos navegables (Figma)</li>
+            <li>Tests con usuarios</li>
+          </ul>
+        </div>
+        <div class="service sr">
+          <h3><i class="ti ti-presentation"></i> Presentaciones y contenido</h3>
+          <ul>
+            <li>Pitch deck y reportes ejecutivos</li>
+            <li>Copywriting y storytelling</li>
+            <li>Assets para redes</li>
+          </ul>
+        </div>
+        <div class="service sr">
+          <h3><i class="ti ti-school"></i> Mentoría estudiantil</h3>
+          <ul>
+            <li>Revisión de trabajos</li>
+            <li>Preparación de exposiciones</li>
+            <li>Plantillas Notion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIENDA ONLINE -->
+  <section id="tienda" class="store">
+    <div class="container">
+      <h2 class="section-title sr">Tienda Online</h2>
+      <p class="section-lead sr">Productos digitales y asesorías. Compra segura con confirmación por WhatsApp o correo.</p>
+
+      <div class="products" id="products">
+        <!-- Producto 1 -->
+        <article class="product sr" data-id="p1">
+          <img src="https://marketplace.canva.com/EAGh_5TCJBY/2/0/848w/canva-doc-de-briefing-creativo-lPDGhtcWIJY.jpg" alt="Kit Brand Brief"/>
+          <div class="p-body">
+            <h3>Kit de Brand Brief (Plantillas)</h3>
+            <p class="muted">Incluye brief, buyer persona, matriz de posicionamiento y guía de tono.</p>
+            <div class="row"><span class="pill small">.pdf</span><span class="pill small">.docx</span></div>
+            <div class="row" style="justify-content:space-between;align-items:center">
+              <span class="price">S/ 39</span>
+              <div class="p-cta">
+                <button class="btn ghost add" data-id="p1">Agregar</button>
+                <button class="btn buy" data-id="p1">Comprar</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Producto 2 -->
+        <article class="product sr" data-id="p2">
+          <img src="https://ideasynegociosrentables.com/dist/users/ideasynegociosrentables.com/admin@ideasynegociosrentables.com/img/max/pack-de-plantillas-powerpoint-premium-galeria1-18241.jpg" alt="Pack presentaciones"/>
+          <div class="p-body">
+            <h3>Pack Presentaciones PRO</h3>
+            <p class="muted">Slides editables para pitch, reporte y campaña CIM. Estilo elegante negro/dorado.</p>
+            <div class="row"><span class="pill small">.pptx</span><span class="pill small">+ Guía</span></div>
+            <div class="row" style="justify-content:space-between;align-items:center">
+              <span class="price">S/ 49</span>
+              <div class="p-cta">
+                <button class="btn ghost add" data-id="p2">Agregar</button>
+                <button class="btn buy" data-id="p2">Comprar</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Producto 3 -->
+        <article class="product sr" data-id="p3">
+          <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1200&auto=format&fit=crop" alt="Asesoría 1:1"/>
+          <div class="p-body">
+            <h3>Asesoría 1:1 (60 min)</h3>
+            <p class="muted">Sesión por Google Meet para revisar estrategia, branding o UX. Entregable: checklist + plan de 7 días.</p>
+            <div class="row"><span class="pill small">Meet</span><span class="pill small">Checklist</span></div>
+            <div class="row" style="justify-content:space-between;align-items:center">
+              <span class="price">S/ 69</span>
+              <div class="p-cta">
+                <button class="btn ghost add" data-id="p3">Agregar</button>
+                <button class="btn buy" data-id="p3">Comprar</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Botón flotante carrito -->
+    <button class="btn cart-btn" id="fabCart"><i class="ti ti-shopping-cart"></i> <span id="cartCount">0</span></button>
+
+    <!-- Drawer Carrito -->
+    <aside class="drawer" id="drawer">
+      <div class="head">
+        <strong>Tu carrito</strong>
+        <button class="icon-btn" id="closeCart" aria-label="Cerrar carrito"><i class="ti ti-x"></i></button>
+        
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-foot">
+        <div class="total"><span>Total</span><span id="cartTotal">S/ 0</span></div>
+        <div class="checkout">
+          <button class="btn" id="checkoutWsp"><i class="ti ti-brand-whatsapp"></i> Confirmar por WhatsApp</button>
+          <button class="btn ghost" id="checkoutEmail"><i class="ti ti-mail"></i> Confirmar por correo</button>
+        </div>
+        <p class="muted" style="margin-top:8px;font-size:.9rem">* Recibirás instrucciones y enlaces de descarga tras la confirmación.</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <div class="container">
+      <h2 class="section-title sr">Bitácora / Blog</h2>
+      <p class="section-lead sr">Análisis, tendencias y aprendizajes desde la universidad al mercado.</p>
+      <div class="posts">
+        <article class="post sr">
+          <h3>Branding ágil: construir identidad mientras iteras</h3>
+          <p class="muted">Cómo alinear propósito, narrativa y diseño sin frenar el go-to-market.</p>
+        </article>
+        <article class="post sr">
+          <h3>UX con métricas: del wireframe al KPI</h3>
+          <p class="muted">Ejemplos de tasas de conversión, retención y pruebas A/B para productos educativos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CV INTERACTIVO -->
+  <section id="cv">
+    <div class="container">
+      <h2 class="section-title sr">CV Interactivo</h2>
+      <p class="section-lead sr">Perfil académico y profesional con credenciales verificables.</p>
+      <div class="cv-grid">
+        <div class="card sr">
+          <h3>Perfil</h3>
+          <p>Estudiante de Administración y Marketing con enfoque en estrategia, branding y UX/UI. Orientación a resultados y aprendizaje continuo.</p>
+          <div>
+            <span class="badge"><i class="ti ti-language"></i> Español (nativo)</span>
+            <span class="badge"><i class="ti ti-language"></i> Inglés (intermedio)</span>
+          </div>
+        </div>
+        <div class="card sr">
+          <h3>Herramientas & Certificaciones</h3>
+          <div>
+            <span class="badge"><i class="ti ti-certificate"></i> GA4 Fund.</span>
+            <span class="badge"><i class="ti ti-certificate"></i> UX Essentials</span>
+            <span class="badge"><i class="ti ti-brand-figma"></i> Figma</span>
+            <span class="badge"><i class="ti ti-brand-adobe"></i> Ps/Ai</span>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <a class="btn" href="#" download>Descargar CV (PDF)</a>
+            <a class="btn ghost" href="#">Ver credenciales</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS (Opcional) -->
+  <section id="testimonios">
+    <div class="container">
+      <h2 class="section-title sr">Testimonios</h2>
+      <p class="section-lead sr">Qué dicen docentes, compañeros y clientes.</p>
+      <div class="testimonials">
+        <div class="t-card sr"><p>“Excelente capacidad para sintetizar insights y proponer acciones claras.”</p><p class="muted">— Docente de Marketing</p></div>
+        <div class="t-card sr"><p>“Sus presentaciones elevan el estándar del equipo.”</p><p class="muted">— Compañero de curso</p></div>
+        <div class="t-card sr"><p>“Implementó un plan que mejoró nuestros leads en semanas.”</p><p class="muted">— Emprendimiento local</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <h2 class="section-title sr">Contacto</h2>
+      <p class="section-lead sr">Completa el formulario o escríbeme directamente.</p>
+      <div class="about-grid">
+        <form id="contactForm" class="card sr">
+          <div class="row">
+            <input required name="name" placeholder="Tu nombre" />
+            <input required type="email" name="email" placeholder="Tu correo" />
+          </div>
+          <select name="topic">
+            <option value="consulta">Consulta</option>
+            <option value="asesoria">Asesoría</option>
+            <option value="colaboracion">Colaboración</option>
+          </select>
+          <textarea name="message" placeholder="Escribe tu mensaje" required></textarea>
+          <div class="row">
+            <button class="btn" type="submit">Enviar</button>
+            <a class="btn ghost" href="mailto:luiguieducationbusiness@gmail.com">Correo directo</a>
+          </div>
+        </form>
+        <div class="card sr">
+          <h3>Redes</h3>
+          <div class="socials">
+            <a href="#"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+            <a href="#"><i class="ti ti-brand-behance"></i> Behance</a>
+            <a href="#"><i class="ti ti-brand-notion"></i> Notion</a>
+            <a href="#"><i class="ti ti-brand-instagram"></i> Instagram</a>
+          </div>
+          <p class="muted" style="margin-top:12px">Tiempo de respuesta estimado: 24 h.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span>© 2025 LAZO — Portafolio Profesional</span>
+        <a href="#inicio">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // === Tema (Dark/Light) ===
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme){ document.documentElement.setAttribute('data-theme', savedTheme); }
+    themeToggle.addEventListener('click', ()=>{
+      const t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+      themeToggle.innerHTML = t === 'light' ? '<i class="ti ti-moon"></i>' : '<i class="ti ti-sun"></i>'
+    });
+    // Set correct icon on load
+    themeToggle.innerHTML = (document.documentElement.getAttribute('data-theme') === 'light') ? '<i class="ti ti-moon"></i>' : '<i class="ti ti-sun"></i>'
+
+    // === Scroll reveal (sin librerías) ===
+    const srEls = document.querySelectorAll('.sr');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
+    },{threshold:.12});
+    srEls.forEach(el=>io.observe(el));
+
+    // === Portafolio: filtros ===
+    const filters = document.getElementById('filters');
+    const cards = Array.from(document.querySelectorAll('#portfolioGrid .work'));
+    filters.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('filter')){
+        document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+        e.target.classList.add('active');
+        const cat = e.target.dataset.filter;
+        cards.forEach(c=>{
+          const show = cat==='all' || c.dataset.cat===cat;
+          c.style.display = show ? 'flex' : 'none';
+        });
+      }
+    });
+
+    // === Tienda: catálogo y carrito ===
+    const catalog = {
+      p1:{id:'p1', name:'Kit de Brand Brief (Plantillas)', price:39, img:document.querySelector('[data-id="p1"] img').src},
+      p2:{id:'p2', name:'Pack Presentaciones PRO', price:49, img:document.querySelector('[data-id="p2"] img').src},
+      p3:{id:'p3', name:'Asesoría 1:1 (60 min)', price:69, img:document.querySelector('[data-id="p3"] img').src},
+    };
+    const cart = JSON.parse(localStorage.getItem('cart')||'[]');
+    const cartCount = document.getElementById('cartCount');
+    const cartList = document.getElementById('cartList');
+    const cartTotal = document.getElementById('cartTotal');
+
+    function renderCart(){
+      cartList.innerHTML = '';
+      let total = 0;
+      cart.forEach(item=>{
+        total += item.price * item.qty;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div>
+            <strong>${item.name}</strong>
+            <div class="muted">S/ ${item.price} × ${item.qty}</div>
+          </div>
+          <button class="icon-btn remove" data-id="${item.id}"><i class="ti ti-trash"></i></button>
+        `;
+        cartList.appendChild(row);
+      });
+      cartCount.textContent = cart.reduce((a,b)=>a+b.qty,0);
+      cartTotal.textContent = 'S/ ' + total.toFixed(2);
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    renderCart();
+
+    function addToCart(id){
+      const prod = catalog[id];
+      const found = cart.find(i=>i.id===id);
+      if(found){found.qty += 1;} else {cart.push({id:prod.id, name:prod.name, price:prod.price, img:prod.img, qty:1});}
+      renderCart();
+      openDrawer();
+    }
+
+    document.querySelectorAll('.add').forEach(b=>b.addEventListener('click', ()=>addToCart(b.dataset.id)));
+    document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click', ()=>{ addToCart(b.dataset.id); openDrawer(); }));
+
+    cartList.addEventListener('click', (e)=>{
+      if(e.target.closest('.remove')){
+        const id = e.target.closest('.remove').dataset.id;
+        const idx = cart.findIndex(i=>i.id===id);
+        if(idx>-1){ cart.splice(idx,1); renderCart(); }
+      }
+    });
+
+    // Drawer control
+    const drawer = document.getElementById('drawer');
+    const openCart = document.getElementById('openCart');
+    const closeCart = document.getElementById('closeCart');
+    const fabCart = document.getElementById('fabCart');
+    function openDrawer(){ drawer.classList.add('open'); }
+    function closeDrawer(){ drawer.classList.remove('open'); }
+    openCart.addEventListener('click', openDrawer); closeCart.addEventListener('click', closeDrawer); fabCart.addEventListener('click', openDrawer);
+
+    // Checkout via WhatsApp o Email
+    function formatOrder(){
+      let msg = `Hola, deseo confirmar la compra:%0A`;
+      cart.forEach(i=>{ msg += `• ${i.name} (S/ ${i.price}) x${i.qty}%0A`; });
+      const total = cart.reduce((a,b)=>a+b.price*b.qty,0).toFixed(2);
+      msg += `Total: S/ ${total}%0A`;
+      return msg;
+    }
+    document.getElementById('checkoutWsp').addEventListener('click', ()=>{
+      const phone = '51930420213'; // <- reemplaza por tu número real en formato internacional
+      const url = `https://wa.me/${phone}?text=${formatOrder()}`;
+      window.open(url, '_blank');
+    });
+    document.getElementById('checkoutEmail').addEventListener('click', ()=>{
+      const to = 'luiguieducationbusiness@gmail.com';
+      const subject = encodeURIComponent('Pedido – Tienda LAZO');
+      const body = formatOrder();
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+
+    // === Contact form (demo) ===
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd.entries());
+      alert(`¡Gracias ${data.name}! Te responderé a ${data.email}.`);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
